@@ -133,18 +133,4 @@ pip install "tensorflow==2.19.*" "tf-keras==2.19.*" "transformers==4.57.3" torch
 
 Trained model weights are not included in this repository.
 
-## Known issues
 
-**Integration**
-- `T5_PATH` does not match the folder the T5 notebook saves to (`Colab Notebooks/` is missing).
-- The saved run failed to load the RoBERTa model, so it does not show a working end-to-end result.
-- The pipeline applies `softmax` to the classifier's logits. The model is multi-label, so it should use `tf.sigmoid`. As written, clearly harmless text can receive a high toxicity score.
-
-**BiLSTM**
-- The cleaning patterns are written as regular expressions but applied with `str.replace`, so the regex ones never match. `re.sub` is needed.
-- The training and validation sets are reshuffled each epoch before being split, so they overlap. Validation scores are optimistic; rely on the test results.
-- The inference helpers skip the first cleaning step used in training.
-
-**T5**
-- The final two cells of the saved notebook end in errors (an undefined function and a wrong local model path).
-- The evaluation uses the same validation set that selected the checkpoint, and only 100 samples of it.
